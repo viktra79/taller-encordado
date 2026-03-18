@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prueba LocalStorage</title>
+</head>
+<body>
+    <h1>Prueba de Guardado</h1>
+    <p id="demo">Haz clic en el botón para guardar un dato.</p>
+    <button onclick="guardarDato()">Guardar Dato de Prueba</button>
+    <button onclick="mostrarDato()">Mostrar Dato Guardado</button>
+
+    <script>
+    function guardarDato() {
+        localStorage.setItem("prueba", "Hola, esto es una prueba");
+        document.getElementById("demo").innerHTML = "¡Dato guardado!";
+    }
+
+    function mostrarDato() {
+        const dato = localStorage.getItem("prueba");
+        if (dato) {
+            document.getElementById("demo").innerHTML = "Dato recuperado: " + dato;
+        } else {
+            document.getElementById("demo").innerHTML = "No hay dato guardado aún.";
+        }
+    }
+    </script>
+</body>
+</html>
